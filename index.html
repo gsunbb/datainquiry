@@ -188,6 +188,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding:12
 .stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;font-size:12px;color:var(--mute)}
 .stack td:empty{display:none}
 }
+.grade{font-size:12px;font-weight:700;color:var(--blue-d);white-space:nowrap}.subjects{display:flex;gap:4px;flex-wrap:wrap}.subject{font-size:11px;line-height:1.5;padding:2px 6px;border-radius:6px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -268,14 +269,14 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding:12
     <label class="search"><svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L18 18"/></svg><input id="q" type="search" placeholder="예: 미세먼지, 키, 물가, 교통사고" aria-label="데이터 검색"></label>
     <select id="fg" aria-label="추천 그래프"><option value="">모든 그래프</option><option value="line">꺾은선</option><option value="bar">막대</option><option value="pie">원·띠</option><option value="scatter">산점도</option></select>
     <select id="fl" aria-label="난이도"><option value="">모든 난이도</option><option value="1">쉬움</option><option value="2">보통</option><option value="3">도전</option></select>
-    <label class="tog"><input type="checkbox" id="fp"> 미리보기 있는 것만</label>
+    <select id="fgrade" aria-label="추천 학년"><option value="">모든 학년</option><option value="1">초등 3~4학년</option><option value="2">초등 5~6학년</option><option value="3">중학교</option></select><select id="fsub" aria-label="관련 과목·활동"><option value="">모든 과목·활동</option><option>수학</option><option>과학</option><option>도덕</option><option>사회</option><option>실과</option><option>창의적 체험활동</option><option>국어</option><option>정보</option><option>기술·가정</option></select><label class="tog"><input type="checkbox" id="fp"> 미리보기 있는 것만</label>
   </div>
   <div class="tabs" id="tabs"></div>
   <div class="pick" id="pick" aria-live="polite"></div>
   <div class="bar"><span id="count"></span><div class="acts"><button class="btn ghost" type="button" id="rand">무작위 추천</button><button class="btn ghost" type="button" id="copy">보이는 표 복사</button></div></div>
   <textarea class="dump" id="dump" aria-label="복사용 표" readonly></textarea>
-  <div class="tblwrap"><table class="stack"><thead><tr><th>번호</th><th>주제</th><th>데이터 · 주요 항목</th><th>제공 기관</th><th>추천 그래프</th><th>난이도</th><th>탐구 질문 예시</th><th>찾아가기</th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty" hidden>찾는 데이터가 없어요. 다른 낱말로 검색해 보세요.</div></div>
-  <p class="note">미리보기 표는 기관 보도자료·통계에서 확인한 실제 수치의 일부예요. 표마다 출처와 기준 시점을 적어 두었어요. ‘찾아가기’는 각 기관의 데이터 포털이나 공공데이터포털·KOSIS 검색 결과로 연결돼요. 포털 화면에서 아래 회색 검색어로 찾으면 돼요. 기관 사정에 따라 메뉴 이름이나 제공 기간이 바뀔 수 있어요.</p>
+  <div class="tblwrap"><table class="stack"><thead><tr><th>번호</th><th>주제</th><th>데이터 · 주요 항목</th><th>제공 기관</th><th>추천 그래프</th><th>난이도</th><th>추천 학년</th><th>관련 과목·활동</th><th>탐구 질문 예시</th><th>찾아가기</th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty" hidden>찾는 데이터가 없어요. 다른 낱말로 검색해 보세요.</div></div>
+  <p class="note"><strong>교육과정 연계 기준:</strong> 2022 개정 교육과정(교육부 고시 제2022-33호)을 참고했어요. 막대·꺾은선그래프는 초등 3~4학년군, 평균·백분율·원·띠그래프는 초등 5~6학년군, 산점도는 중학교를 기본으로 하되 주제와 수치의 난이도에 따라 조정했어요. 수학은 모든 주제에 공통 연계되며, 다른 과목·창의적 체험활동은 주제별 활용 가능성을 표시했어요. 추천 학년은 공식 지정 학년이 아니며, 교사가 자료를 단순화하면 다른 학년에서도 활용할 수 있어요.</p><p class="note">미리보기 표는 기관 보도자료·통계에서 확인한 실제 수치의 일부예요. 표마다 출처와 기준 시점을 적어 두었어요. ‘찾아가기’는 각 기관의 데이터 포털이나 공공데이터포털·KOSIS 검색 결과로 연결돼요. 포털 화면에서 아래 회색 검색어로 찾으면 돼요. 기관 사정에 따라 메뉴 이름이나 제공 기간이 바뀔 수 있어요.</p>
 </section>
 
 <section class="wrap" id="about">
@@ -288,7 +289,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding:12
     </svg></div>
     <div>
       <p class="bigtxt">수천 개 데이터를<br>100개 · 5개 주제로<br>정리했어요</p>
-      <div class="bigrow" style="margin-top:16px;align-items:start;justify-content:flex-start;gap:12px 40px"><p>공공데이터포털·KOSIS·기관 포털에 흩어진 자료 가운데 학생이 이해하기 쉽고, 숫자가 시간·지역·항목으로 정리돼 그래프로 옮기기 좋은 것만 골랐어요.</p><p>데이터마다 추천 그래프(꺾은선·막대·원·띠·산점도), 난이도(쉬움·보통·도전), 탐구 질문 예시와 검색어를 붙였어요.</p></div>
+      <div class="bigrow" style="margin-top:16px;align-items:start;justify-content:flex-start;gap:12px 40px"><p>공공데이터포털·KOSIS·기관 포털에 흩어진 자료 가운데 학생이 이해하기 쉽고, 숫자가 시간·지역·항목으로 정리돼 그래프로 옮기기 좋은 것만 골랐어요.</p><p>데이터마다 추천 그래프, 난이도, 추천 학년, 관련 과목·활동, 탐구 질문 예시와 검색어를 붙였어요.</p></div>
       <div class="labelsum" id="sum"></div>
     </div>
   </div>
@@ -314,7 +315,9 @@ const LV=['','쉬움','보통','도전'];
 const S={kma:['기상자료개방포털','https://data.kma.go.kr'],air:['에어코리아','https://www.airkorea.or.kr'],idx:['e-나라지표','https://www.index.go.kr'],ecos:['한국은행 ECOS','https://ecos.bok.or.kr'],taas:['TAAS 교통사고분석','https://taas.koroad.or.kr'],kobis:['KOBIS','https://www.kobis.or.kr'],kess:['교육통계서비스','https://kess.kedi.re.kr'],seoul:['서울 열린데이터광장','https://data.seoul.go.kr'],tour:['한국관광 데이터랩','https://datalab.visitkorea.or.kr'],kamis:['KAMIS 농산물유통정보','https://www.kamis.or.kr'],opinet:['오피넷','https://www.opinet.co.kr'],hira:['보건의료빅데이터개방시스템','https://opendata.hira.or.kr'],epsis:['전력통계정보시스템','https://epsis.kpx.or.kr'],nfds:['국가화재정보시스템','https://www.nfds.go.kr'],nec:['선거통계시스템','https://info.nec.go.kr'],efam:['전자가족관계등록시스템','https://efamily.scourt.go.kr'],mw:['최저임금위원회','https://www.minimumwage.go.kr'],unipass:['관세청 수출입무역통계','https://unipass.customs.go.kr/ets'],kita:['K-stat 무역통계','https://stat.kita.net'],reb:['부동산통계 R-ONE','https://www.reb.or.kr/r-one'],airport:['항공정보포털','https://www.airportal.go.kr'],ex:['고속도로 공공데이터포털','https://data.ex.co.kr'],lib:['도서관 정보나루','https://www.data4library.kr'],dportal:['감염병포털','https://dportal.kdca.go.kr']};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const link=r=>{const [,,,,,,,s,k]=r;if(s==='kosis')return['KOSIS 검색','https://kosis.kr/search/search.do?query='+encodeURIComponent(k)];if(s==='odp')return['공공데이터포털 검색','https://www.data.go.kr/tcs/dss/selectDataSetList.do?keyword='+encodeURIComponent(k)];return S[s]};
-const rows=D.map((r,i)=>({i:i+1,lab:r[0],t:r[1],org:r[2],v:r[3],g:r[4],lv:r[5],q:r[6],kw:r[8],ln:link(r)}));
+const EDU=[[1,["수학","과학","도덕","사회"]],[1,["수학","과학","사회"]],[1,["수학","과학","도덕","사회"]],[1,["수학","과학","도덕","사회"]],[2,["수학","과학","사회"]],[2,["수학","과학","사회"]],[2,["수학","과학","도덕"]],[2,["수학","과학","도덕"]],[2,["수학","과학","도덕"]],[1,["수학","과학","사회"]],[1,["수학","과학","사회","창의적 체험활동"]],[1,["수학","과학","창의적 체험활동"]],[2,["수학","과학","사회"]],[2,["수학","과학","도덕","사회"]],[2,["수학","도덕","과학","실과"]],[2,["수학","실과","도덕","과학"]],[2,["수학","과학","실과","사회"]],[2,["수학","과학","실과","도덕"]],[2,["수학","실과","도덕","과학"]],[2,["수학","과학","도덕","창의적 체험활동"]],[1,["수학","사회"]],[2,["수학","사회"]],[2,["수학","사회"]],[2,["수학","사회"]],[2,["수학","사회"]],[2,["수학","사회"]],[2,["수학","사회"]],[2,["수학","사회"]],[3,["수학","과학","사회","창의적 체험활동"]],[2,["수학","사회"]],[2,["수학","사회","도덕"]],[1,["수학","사회","도덕"]],[2,["수학","사회"]],[1,["수학","사회"]],[2,["수학","도덕","사회","창의적 체험활동"]],[2,["수학","실과","도덕"]],[1,["수학","사회","도덕"]],[2,["수학","도덕","실과"]],[3,["수학","도덕","사회","정보"]],[2,["수학","사회"]],[3,["수학","사회"]],[3,["수학","사회"]],[1,["수학","사회"]],[2,["수학","사회","실과"]],[3,["수학","사회"]],[3,["수학","사회"]],[3,["수학","사회","창의적 체험활동"]],[2,["수학","사회","실과"]],[2,["수학","사회","실과"]],[3,["수학","사회"]],[3,["수학","사회"]],[3,["수학","사회"]],[2,["수학","사회"]],[2,["수학","사회"]],[3,["수학","사회"]],[2,["수학","사회"]],[2,["수학","사회"]],[2,["수학","사회"]],[2,["수학","실과","사회"]],[3,["수학","사회"]],[1,["수학","사회","창의적 체험활동"]],[1,["수학","창의적 체험활동","사회"]],[1,["수학","창의적 체험활동","사회"]],[2,["수학","사회","실과"]],[1,["수학","사회","과학"]],[1,["수학","사회"]],[1,["수학","사회"]],[1,["수학","사회","도덕"]],[1,["수학","사회"]],[1,["수학","사회"]],[1,["수학","창의적 체험활동","사회"]],[1,["수학","과학","창의적 체험활동"]],[1,["수학","과학","사회","창의적 체험활동"]],[1,["수학","창의적 체험활동","사회"]],[1,["수학","사회","도덕"]],[1,["수학","창의적 체험활동","사회"]],[1,["수학","창의적 체험활동","사회"]],[2,["수학","창의적 체험활동","사회"]],[1,["수학","사회"]],[2,["수학","창의적 체험활동","사회"]],[2,["수학","실과","창의적 체험활동"]],[3,["수학","기술·가정","창의적 체험활동"]],[2,["수학","실과","창의적 체험활동"]],[2,["수학","도덕","실과"]],[2,["수학","실과","창의적 체험활동"]],[2,["수학","과학","창의적 체험활동"]],[2,["수학","실과","창의적 체험활동"]],[1,["수학","사회"]],[1,["수학","사회"]],[2,["수학","사회"]],[2,["수학","사회","창의적 체험활동"]],[1,["수학","국어"]],[2,["수학","국어"]],[1,["수학","국어","창의적 체험활동"]],[1,["수학","사회"]],[2,["수학","사회"]],[2,["수학","실과","창의적 체험활동"]],[2,["수학","창의적 체험활동"]],[2,["수학","창의적 체험활동","사회"]],[2,["수학","사회"]]];
+const GR={1:"초등 3~4학년",2:"초등 5~6학년",3:"중학교"};
+const rows=D.map((r,i)=>({i:i+1,grade:EDU[i][0],subjects:EDU[i][1],lab:r[0],t:r[1],org:r[2],v:r[3],g:r[4],lv:r[5],q:r[6],kw:r[8],ln:link(r)}));
 const $=id=>document.getElementById(id);
 let cur='';
 
@@ -342,16 +345,16 @@ const fmt=(v,dd)=>typeof v==='number'?v.toLocaleString('ko-KR',{minimumFractionD
 const fx=(v,dd)=>typeof v==='number'&&dd?v.toFixed(dd):v;
 const pvHTML=r=>{const p=PV[r.i];if(!p)return'';const [c,rs,s,D]=p;const dd=j=>(D&&D[j])||0;
   const isNum=j=>rs.some(x=>typeof x[j]==='number');
-  return `<tr class="pv" id="pv${r.i}"><td colspan="8" data-l=" "><div class="pvbox"><h4>${esc(r.t)} · 미리보기</h4><p class="psrc">출처·기준: ${esc(s)}</p>${AU[r.i]?`<p class="paud"><span class="abadge ${AU[r.i][0]}">${AL[AU[r.i][0]]}</span><span>${esc(AU[r.i][1])}</span></p>`:''}<div class="pvwrap"><table class="mini"><thead><tr>${c.map((h,j)=>`<th class="${j&&isNum(j)?'num':''}">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rs.map(x=>`<tr>${x.map((v,j)=>`<td class="${j&&isNum(j)?'num':''}">${v===''?'–':fmt(v,dd(j))}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="pvacts"><button class="btn ghost cpv" type="button" data-i="${r.i}">이 표 복사</button><span>엑셀·구글 시트에 붙여 넣으면 바로 그래프를 그릴 수 있어요. 전체 자료는 ‘찾아가기’에서 받으세요.</span></div></div></td></tr>`};
-const filt=()=>{const q=$('q').value.trim().toLowerCase(),g=$('fg').value,l=$('fl').value,fp=$('fp').checked;return rows.filter(r=>(!cur||r.lab===cur)&&(!g||r.g===g)&&(!l||String(r.lv)===l)&&(!fp||PV[r.i])&&(!q||[r.t,r.org,r.v,r.q,r.kw,L[r.lab][0],G[r.g]].join(' ').toLowerCase().includes(q)))};
+  return `<tr class="pv" id="pv${r.i}"><td colspan="10" data-l=" "><div class="pvbox"><h4>${esc(r.t)} · 미리보기</h4><p class="psrc">출처·기준: ${esc(s)}</p>${AU[r.i]?`<p class="paud"><span class="abadge ${AU[r.i][0]}">${AL[AU[r.i][0]]}</span><span>${esc(AU[r.i][1])}</span></p>`:''}<div class="pvwrap"><table class="mini"><thead><tr>${c.map((h,j)=>`<th class="${j&&isNum(j)?'num':''}">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rs.map(x=>`<tr>${x.map((v,j)=>`<td class="${j&&isNum(j)?'num':''}">${v===''?'–':fmt(v,dd(j))}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="pvacts"><button class="btn ghost cpv" type="button" data-i="${r.i}">이 표 복사</button><span>엑셀·구글 시트에 붙여 넣으면 바로 그래프를 그릴 수 있어요. 전체 자료는 ‘찾아가기’에서 받으세요.</span></div></div></td></tr>`};
+const filt=()=>{const q=$('q').value.trim().toLowerCase(),g=$('fg').value,l=$('fl').value,fp=$('fp').checked;return rows.filter(r=>(!$('fgrade').value||String(r.grade)===$('fgrade').value)&&(!$('fsub').value||r.subjects.includes($('fsub').value))&&(!cur||r.lab===cur)&&(!g||r.g===g)&&(!l||String(r.lv)===l)&&(!fp||PV[r.i])&&(!q||[r.t,r.org,r.v,r.q,r.kw,L[r.lab][0],G[r.g],GR[r.grade],...r.subjects].join(' ').toLowerCase().includes(q)))};
 const gHTML=g=>`<span class="g"><svg viewBox="0 0 20 16" aria-hidden="true">${GI[g]}</svg>${G[g]}</span>`;
 function draw(){
   const f=filt();
-  $('rows').innerHTML=f.map(r=>`<tr><td class="n">${r.i}</td><td><span class="lab"><i style="background:var(--${r.lab})"></i>${L[r.lab][0]}</span></td><td><span class="t">${esc(r.t)}</span><span class="v">${esc(r.v)}</span></td><td>${esc(r.org)}</td><td>${gHTML(r.g)}</td><td><span class="lv l${r.lv}">${LV[r.lv]}</span></td><td class="q">${esc(r.q)}</td><td><a class="go" href="${esc(r.ln[1])}" target="_blank" rel="noopener">${esc(r.ln[0])} ↗</a><button class="kw" type="button" data-kw="${esc(r.kw)}" title="검색어 복사">검색어: ${esc(r.kw)}</button>${PV[r.i]?`<button class="pvb" type="button" data-i="${r.i}" aria-expanded="${open.has(r.i)}" aria-controls="pv${r.i}">${open.has(r.i)?'표 닫기':'표 보기'}</button>`:`<span class="pvb no">미리보기 준비 중</span>`}</td></tr>${open.has(r.i)?pvHTML(r):''}`).join('');
+  $('rows').innerHTML=f.map(r=>`<tr><td class="n">${r.i}</td><td><span class="lab"><i style="background:var(--${r.lab})"></i>${L[r.lab][0]}</span></td><td><span class="t">${esc(r.t)}</span><span class="v">${esc(r.v)}</span></td><td>${esc(r.org)}</td><td>${gHTML(r.g)}</td><td><span class="lv l${r.lv}">${LV[r.lv]}</span></td><td><span class="grade">${GR[r.grade]}</span></td><td><div class="subjects">${r.subjects.map(x=>`<span class="subject">${esc(x)}</span>`).join('')}</div></td><td class="q">${esc(r.q)}</td><td><a class="go" href="${esc(r.ln[1])}" target="_blank" rel="noopener">${esc(r.ln[0])} ↗</a><button class="kw" type="button" data-kw="${esc(r.kw)}" title="검색어 복사">검색어: ${esc(r.kw)}</button>${PV[r.i]?`<button class="pvb" type="button" data-i="${r.i}" aria-expanded="${open.has(r.i)}" aria-controls="pv${r.i}">${open.has(r.i)?'표 닫기':'표 보기'}</button>`:`<span class="pvb no">미리보기 준비 중</span>`}</td></tr>${open.has(r.i)?pvHTML(r):''}`).join('');
   $('empty').hidden=f.length>0;
   $('count').textContent=`${f.length}개 데이터`;
 }
-$('q').addEventListener('input',draw);$('fg').onchange=draw;$('fl').onchange=draw;$('fp').onchange=draw;
+$('q').addEventListener('input',draw);$('fg').onchange=draw;$('fl').onchange=draw;$('fp').onchange=draw;$('fgrade').onchange=draw;$('fsub').onchange=draw;
 
 const copyText=async(t,btn,ok)=>{try{await navigator.clipboard.writeText(t);const o=btn.textContent;btn.textContent=ok;setTimeout(()=>btn.textContent=o,1500);return true}catch(e){return false}};
 $('rows').addEventListener('click',e=>{
@@ -361,14 +364,14 @@ $('rows').addEventListener('click',e=>{
 });
 $('copy').onclick=async()=>{
   const f=filt();
-  const tsv=['번호\t주제\t데이터\t주요 항목\t제공 기관\t추천 그래프\t난이도\t탐구 질문\t검색어\t바로가기'].concat(f.map(r=>[r.i,L[r.lab][0],r.t,r.v,r.org,G[r.g],LV[r.lv],r.q,r.kw,r.ln[1]].join('\t'))).join('\n');
+  const tsv=['번호\t주제\t데이터\t주요 항목\t제공 기관\t추천 그래프\t난이도\t추천 학년\t관련 과목·활동\t탐구 질문\t검색어\t바로가기'].concat(f.map(r=>[r.i,L[r.lab][0],r.t,r.v,r.org,G[r.g],LV[r.lv],GR[r.grade],r.subjects.join(' · '),r.q,r.kw,r.ln[1]].join('\t'))).join('\n');
   const ok=await copyText(tsv,$('copy'),'복사했어요 · 엑셀/시트에 붙여넣기');
   const d=$('dump');if(!ok){d.value=tsv;d.style.display='block';d.select()}else d.style.display='none';
 };
 $('rand').onclick=()=>{
   const f=filt();if(!f.length)return;const r=f[Math.floor(Math.random()*f.length)];
   const p=$('pick');p.classList.add('show');
-  p.innerHTML=`<div><span class="lab"><i style="background:var(--${r.lab})"></i>${L[r.lab][0]} · ${r.i}번</span><h3>${esc(r.t)}</h3><p>${esc(r.q)}</p><p class="v" style="margin-top:6px">${esc(r.org)} · ${esc(r.v)} · ${gHTML(r.g)} · ${LV[r.lv]}</p></div><a class="btn blue" href="${esc(r.ln[1])}" target="_blank" rel="noopener">데이터 찾아가기 ↗</a>`;
+  p.innerHTML=`<div><span class="lab"><i style="background:var(--${r.lab})"></i>${L[r.lab][0]} · ${r.i}번</span><h3>${esc(r.t)}</h3><p>${esc(r.q)}</p><p class="v" style="margin-top:6px">${esc(r.org)} · ${esc(r.v)} · ${gHTML(r.g)} · ${LV[r.lv]} · ${GR[r.grade]} · ${r.subjects.join(' · ')}</p></div><a class="btn blue" href="${esc(r.ln[1])}" target="_blank" rel="noopener">데이터 찾아가기 ↗</a>`;
 };
 let saved='';try{saved=localStorage.getItem('dt-tab')||''}catch(e){}
 setTab(L[saved]?saved:'');
